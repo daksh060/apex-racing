@@ -1,0 +1,26 @@
+{
+  "name": "apex-racing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && node scripts/offline.mjs",
+    "preview": "vite preview",
+    "check": "node scripts/integrity.mjs",
+    "smoke": "node scripts/smoke.cjs",
+    "mobile": "node scripts/mobile.cjs",
+    "event-smoke": "node scripts/event.cjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "playwright-core": "1.66.1",
+    "rolldown": "1.6.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

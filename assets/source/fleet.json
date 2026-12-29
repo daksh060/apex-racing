@@ -1,0 +1,32 @@
+{
+  "apex-v12": {
+    "triangles": 10252,
+    "bytes": 2540864,
+    "objects": 6
+  },
+  "supra-a90": {
+    "triangles": 22154,
+    "bytes": 631312,
+    "objects": 5
+  },
+  "kaze-gtr": {
+    "triangles": 22642,
+    "bytes": 652496,
+    "objects": 5
+  },
+  "dune-rally-x": {
+    "triangles": 26206,
+    "bytes": 799760,
+    "objects": 5
+  },
+  "helmet": {
+    "triangles": 2548,
+    "bytes": 82012,
+    "objects": 1
+  },
+  "v8": {
+    "triangles": 2416,
+    "bytes": 105560,
+    "objects": 1
+  }
+}

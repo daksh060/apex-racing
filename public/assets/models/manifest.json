@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "heroCar": "/assets/models/hero_car.glb",
+  "optionalProps": [
+    "/assets/models/highway_props.glb",
+    "/assets/models/festival_stage.glb",
+    "/assets/models/drift-track-free.glb"
+  ],
+  "environmentCandidates": [
+    "/assets/models/environment.hdr",
+    "/assets/models/studio.hdr",
+    "/assets/environment.hdr"
+  ],
+  "browserDropRules": {
+    "car": "Drop any other .glb onto the canvas to replace the selected car.",
+    "props": "Drop a .glb whose filename contains road, highway, bridge, stage, festival, or prop to place it in-world.",
+    "environment": "Drop an RGBE .hdr file onto the canvas to install it as the PBR reflection environment."
+  },
+  "environmentLoader": "HDRLoader with PMREMGenerator; optional probes use same-origin HEAD requests and quietly skip absent files.",
+  "exportConvention": {
+    "units": "metres",
+    "up": "+Y",
+    "heroForward": "+Z",
+    "keepNamedWheelNodes": true,
+    "extensions": ["KHR_materials_clearcoat"]
+  }
+}

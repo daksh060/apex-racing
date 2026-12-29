@@ -1,0 +1,9 @@
+{
+  "name":"Apex Racing · Island World", "short_name":"Apex Racing",
+  "start_url":"./", "scope":"./", "display":"standalone", "orientation":"landscape",
+  "background_color":"#07090d", "theme_color":"#07090d",
+  "icons":[
+    {"src":"apex-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"apex-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

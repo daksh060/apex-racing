@@ -1,0 +1,14 @@
+node_modules/
+dist/
+qa/
+test-results/
+*.log
+
+# Local agent/tooling state
+.agents/
+.game-loop/
+skills-lock.json
+
+# Local scratch artifacts
+apex-racing-step-3.zip
+Step-3-source.md

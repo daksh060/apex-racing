@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" style="background:#07090d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#07090d">
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
+    <link rel="apple-touch-icon" href="%BASE_URL%apex-192.png">
+    <meta property="og:title" content="Apex Racing · Island World">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Drive the Pacific Crown, explore the island and chase your best drift score in a WebGL2 browser.">
+    <title>Apex Racing · Island World</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090d'/%3E%3Cpath d='M3 25 16 6h5l8 19h-7l-5-12-7 12z' fill='%23ff6428'/%3E%3C/svg%3E">
+  </head>
+  <body>
+    <main id="viewport"><canvas aria-label="Apex Racing island. WASD or arrow keys to drive, space to drift."></canvas></main>
+    <aside id="stats" hidden aria-label="Renderer statistics">
+      <b id="fps">— FPS</b><span id="ms">— ms</span><span id="calls">— Calls</span><span id="triangles">— Tris</span>
+      <span id="tier"></span><span id="preset">BALANCED · 1–4</span>
+      <span id="internal"></span><span id="size"></span>
+      <div id="conditions"><kbd>T</kbd> <time id="clock"></time> <strong id="daylight"></strong>
+        <kbd>Y</kbd> <strong id="weather"></strong></div>
+        <small id="help">1–4 quality · 0 Potato · T time · Y weather · F3 telemetry</small>
+    </aside>
+    <section id="game" hidden>
+      <div id="profile-notice" role="status"></div>
+      <div id="maker-mark" aria-label="Made by U">Made by U</div>
+      <section id="quick-controls" hidden role="dialog" aria-labelledby="quick-controls-title">
+        <button id="close-controls" type="button" aria-label="Close controls">×</button>
+        <small>QUICK REFERENCE · F1 / ?</small>
+        <h2 id="quick-controls-title">Drive controls</h2>
+        <div class="control-columns">
+          <div><b>KEYBOARD</b><p>W / ↑ · Accelerate</p><p>S / ↓ · Brake / reverse</p><p>A D / ← → · Steer</p><p>Space · Handbrake drift</p><p>R · Reset to checkpoint</p><p>Esc · Pause / resume</p><p>F1 / ? · Controls</p></div>
+          <div><b>TOUCH</b><p>Arrows · Steer</p><p>Gas · Accelerate</p><p>Brake · Slow / reverse</p><p>Drift · Handbrake</p><p>Drag · Orbit garage or free look</p><p>Pause · Weather, time and driving assists</p><p>Map / GPS · Tap the map or cycle stops (G)</p></div>
+        </div>
+        <p>C · Camera / G · GPS / M · Island map / Q E · Manual shift / 1–4 · Graphics / 0 · Potato / T · Time / Y · Weather</p>
+        <p>Drift points require both axles on the course. Reset stops scoring for 5 seconds.</p>
+        <div id="radio-settings"><label><input id="mic" type="checkbox"> <span id="mic-label">Enable Talk / V for one voice command at a time</span></label>
+        <p>Say “pause”, “reset”, “speed” or “damage”. Speech recognition is provided by your browser, may send audio to its service, and works only in supported browsers. Crew calls use your system voice.</p></div>
+      </section>
+      <section id="garage">
+        <header><strong><i>///</i> APEX <em>RACING</em></strong><div><button id="open-controls" aria-label="Controls">?</button><button id="hdr-sky" disabled>Sky: Atmosphere</button><button id="grade">Grade: Cinema</button><button id="crew">Crew: Text</button><button id="sound">Sound on</button><button id="quality">Graphics</button></div></header>
+        <article>
+          <small id="class"></small><h1 id="model"></h1><span id="spec"></span>
+          <nav id="cars" aria-label="Garage"></nav>
+          <div id="ratings"></div>
+          <button id="customize">Customize</button>
+          <span id="career"></span>
+        </article>
+        <footer>
+          <div id="events"><small>SELECT EVENT</small><div id="modes"></div><span id="objective"></span></div>
+          <div id="garage-actions"><button id="share-challenge" type="button">Copy challenge link</button><button id="start" class="go">Drive →</button></div>
+          <div id="notes"><span id="record"></span><span class="desktop">WASD drive · Space drift · R reset · Esc pause</span><a href="%BASE_URL%credits.txt" target="_blank" rel="noopener">Credits</a></div>
+        </footer>
+      </section>
+      <dialog id="workshop" aria-label="Customize vehicle">
+        <form method="dialog"><small>GARAGE / CUSTOMIZE</small>
+          <label>Paint<select id="paint"><option value="">Factory</option><option value="#dd2e21">Rosso</option><option value="#2f8de0">Pacific</option><option value="#32755c">Pine</option><option value="#fbce50">Lemon</option><option value="#eeeeee">Pearl</option><option value="#242733">Graphite</option></select></label>
+          <label>Finish<select id="finish"><option>Gloss</option><option>Matte</option><option>Metallic</option><option>Chrome</option><option>Pearl</option></select></label>
+          <label>Wheels<select id="rims"><option value="">Factory</option><option value="#ae814c">Bronze</option><option value="#242632">Black</option><option value="#dedede">Silver</option></select></label>
+          <label>Calipers<select id="calipers"><option value="#c8321a">Red</option><option value="#ffcc35">Gold</option><option value="#3288eb">Blue</option></select></label>
+          <label>Wing<select id="wing"><option>Factory</option><option>Touring</option><option>GT</option></select></label>
+          <label>Body kit<select id="kit"><option>Factory</option><option>Carbon skirts</option></select></label>
+          <label>Suspension<select id="stance"><option value="0">Standard</option><option value="-0.045">Lowered</option><option value="0.065">Raised</option></select></label>
+          <label>Glass<select id="tint"><option>Factory</option><option>Smoke</option><option>Blue</option></select></label>
+          <label>Livery<select id="stripe"><option>None</option><option>White stripes</option><option>Black stripes</option></select></label>
+          <label>Plate<input id="plate" maxlength="8" value="APEX" autocomplete="off"></label>
+          <button id="tune" type="button"></button><span id="balance"></span>
+          <button type="reset">Factory reset</button><button class="go">Done</button>
+        </form>
+      </dialog>
+      <section id="hud" hidden>
+        <div id="timing"><small id="event"></small><b id="timer"></b><span id="progress"></span><strong id="guidance"></strong></div>
+        <div id="actions"><button id="talk" hidden>Talk</button><button id="view" title="Change camera (C)">Chase</button><button id="reset">Reset</button><button id="pause">Pause</button></div>
+        <button id="gps" hidden>GPS</button>
+        <button id="service" type="button" hidden>Service &amp; tune</button>
+        <div id="shifts" hidden><button id="downshift">−</button><button id="upshift">+</button></div>
+        <div id="cockpit" hidden><div id="steering"></div></div>
+        <div id="radio" aria-live="polite"></div><div id="rival"></div>
+        <div id="message"></div><div id="turn"></div>
+        <canvas id="map" width="320" height="320" aria-label="Open island map (M)" tabindex="0" role="button"></canvas>
+        <div id="speedo"><b id="gear"></b> <strong id="speed">0</strong> KM/H<div><div id="rpm"></div></div><span id="surface"></span><span id="damage"></span></div>
+        <div id="touch"><div><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button></div><div><button data-key="Space">Drift</button><button data-key="KeyS">Brake</button><button data-key="KeyW">Gas</button></div></div>
+      </section>
+      <dialog id="atlas" aria-label="Island navigation">
+        <div><canvas width="720" height="720" id="island" aria-label="Select an island destination"></canvas>
+          <section><small>ISLAND MAP / GPS</small><div id="stops"></div><button id="close-map" type="button">Back to road</button></section></div>
+      </dialog>
+      <button id="stop-replay" hidden>Highlight · Exit replay</button>
+      <section id="modal" hidden><div><small id="type"></small><h2 id="title"></h2><div id="detail"></div><button id="resume" class="go">Resume</button><button id="replay">Replay</button><button id="repair" hidden>Repair body</button><button id="retry">Restart</button><button id="back">Garage</button><div><button id="change-time">Cycle time</button><button id="change-weather">Cycle weather</button></div>
+        <div id="assists"><label><input type="checkbox" id="assist"> Beginner assist</label><label><input type="checkbox" id="auto-gas"> Auto gas</label><label><input type="checkbox" id="manual"> Manual</label><label><input type="checkbox" id="effects" checked> Tire effects</label><label><input type="checkbox" id="traffic" checked> Traffic</label><label>AI pace <select id="difficulty"><option value="0.8">Easy</option><option value="1" selected>Normal</option><option value="1.15">Hard</option></select></label></div>
+      </div></section>
+    </section>
+    <p role="status">APEX RACING · Starting…</p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "source": "assets/source/DriftTrack3.blend",
+  "objects": 245,
+  "meshes": 245,
+  "triangles": 296502,
+  "geometryEdited": false,
+  "materialsEdited": false,
+  "texturesPacked": true,
+  "format": "glTF 2.0 binary",
+  "axisConversion": "Blender Z-up to glTF Y-up",
+  "status": "PASS",
+  "bytes": 66951660
+}

@@ -1,0 +1,17 @@
+APEX RACING | Vehicle and environment credits
+
+This work is based on "Lamborghini Aventador" (https://sketchfab.com/3d-models/lamborghini-aventador-888e37a3641d4f7b94bc1a39396e2441) by Arion Digital (https://sketchfab.com/andrewswihart) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+Changes: metric scale, orientation, separate wheel pivots, materials and GLB conversion for the APEX V12. Keep this credit with copies.
+
+Sketchfab visual references (no meshes, textures or preview images from these listings are included):
+2025 KUHL Racing A90 GR Supra Spec-D — Ddiaz Design, CC BY-NC-SA, described as based on a CSR2 model. Wide arches, hood detailing and rear wing.
+https://sketchfab.com/3d-models/2025-kuhl-racing-a90-gr-supra-spec-d-edcd4f883096409fbca4b77cacfad8a2
+Drift Race Track Free — Nicholas-3D, CC BY-ND. User-provided `drift-race-track-free.zip`, supplied in the original scene and textures without geometry or material edits; exported to GLB for browser playback and placed as the Drift Track Free event. Retain this attribution and the NoDerivatives terms.
+https://sketchfab.com/3d-models/drift-race-track-free-b4108132c93f4736957d97e274fbd11e
+Lost Missiles in Nature — ZIRODESIGN. Overgrown circular hatch by a forest road.
+https://sketchfab.com/3d-models/lost-missiles-in-nature-2a058898f128479c82fb681bdec938e8
+Nissan GT-R R35 — iongkecilmeow, CC BY. Upright grille and high-mounted wing.
+https://sketchfab.com/3d-models/nissan-gt-r-r35-fb420791ccdb47f2b331970e3e0f8a1c
+Trophy truck for free — Car lover, CC BY. Long-travel stance and exposed cage.
+https://sketchfab.com/3d-models/trophy-truck-for-free-dc81f25d242f4cce9897ae726599bfa7
+V8 engine — https://skfb.ly/6zNyo
