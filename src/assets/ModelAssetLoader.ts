@@ -19,6 +19,7 @@ export class ModelAssetLoader implements GameSystem {
   private installedEnvironment?:T.Texture;
   private externalSource?:T.DataTexture;
   private previousBackground:T.Color|T.Texture|null=null;
+  private environmentCandidates?:Promise<string[]>;
   private disposed=false;
 
   constructor(private readonly canvas:HTMLCanvasElement,private readonly world:IslandWorldResult){}
@@ -37,11 +38,12 @@ export class ModelAssetLoader implements GameSystem {
     if(engine.caps.hdrTargets)void this.probeEnvironment();
   }
 
-  /** Probe common drop-in locations without treating a missing optional file as an error. */
+  /** Probe HDRs declared in the model manifest; undeclared candidates cause no requests. */
   private async probeEnvironment():Promise<void>{
-    for(const path of ['assets/models/environment.hdr','assets/models/studio.hdr','assets/environment.hdr'].map(path=>`${import.meta.env.BASE_URL}${path}`)){
+    const candidates=await (this.environmentCandidates??=this.readEnvironmentCandidates());
+    for(const path of candidates){
       try{
-        if(!navigator.onLine)return;
+        if(!navigator.onLine||this.disposed)return;
         const response=await fetch(path,{method:'HEAD',signal:this.abort.signal});
         if(response.status===404||response.headers.get('content-type')?.includes('text/html'))continue;
         if(!response.ok)throw new Error(`HTTP ${response.status}`);
@@ -50,6 +52,18 @@ export class ModelAssetLoader implements GameSystem {
         this.installEnvironment(hdr);return;
       }catch(error){if(this.disposed)return;console.warn(`Optional environment failed: ${path}`,error)}
     }
+  }
+
+  private async readEnvironmentCandidates():Promise<string[]>{
+    try{
+      const base=import.meta.env.BASE_URL;
+      const response=await fetch(`${base}assets/models/manifest.json`,{signal:this.abort.signal});
+      if(!response.ok)return [];
+      const manifest=await response.json() as {environmentCandidates?:unknown};
+      return Array.isArray(manifest.environmentCandidates)
+        ?manifest.environmentCandidates.filter((path):path is string=>typeof path==='string'&&/\.hdr$/i.test(path)).map(path=>`${base}${path.replace(/^\/+/,'')}`)
+        :[];
+    }catch{return []}
   }
 
   private async loadEnvironmentFile(file:File):Promise<void>{
